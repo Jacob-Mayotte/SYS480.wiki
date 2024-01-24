@@ -109,11 +109,47 @@ FINALLY, it should look like this:
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/d6a66b54-c45a-4a85-a65b-1c3caeef37b2)
 ---
 ### Creating + Configuring 480-fw: 
-1. 
----
-### Creating + Configuring 480-WAN xubuntu VM: 
 - Via ESXi interface navigate to `Virtual Machines` then press: `Create / Register a new VM`'
 - The `New Virtual Machine` wizard should populate the screen. The following is my config: 
+
 ##### Select a name and guest OS: 
 
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/e055f545-042c-40fe-a069-57fe00b1d9b2)
 
+##### Select Storage: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/ae76939f-7145-4fbf-806b-a69eb6a3addf)
+
+##### Customize Settings: 
+
+- PRESS: `Add Network Adapter` once, nothing will really happen but do it, then make the following changes: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/8720c2a7-ad1e-4194-9ac6-a0f2b70c7700)
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/581d8864-4ce0-43dd-ac9e-77df42a44f0c)
+
+Select the `pFsense ` ISO we downloaded earlier! 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/6d0bbc7e-40d8-4847-b51d-c878cd77bf6b)
+
+##### pFSense installer: 
+- Start our new VM we just made and let it boot. Go through the pfSense installer, select UFS, then entire disk, and lastly select finish, then reboot the machine
+- No to vlans. 
+- Make the interfaces the following w/ addresses: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/8532a297-c5cd-4373-966f-514602030084)
+
+---
+### Creating + Configuring 480-WAN xubuntu VM: 
+
+- Via ESXi interface navigate to `Virtual Machines` then press: `Create / Register a new VM`'
+- The `New Virtual Machine` wizard should populate the screen. The following is my config: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/358bb0d0-ffa8-4a99-bf1a-1e25c0fdf618)
+
+- Select thin provision! 
+
+##### xubuntu Install: 
+- For this install, I just did the minimal version. I erased the disk then installed + created a account. 
+- Once on the computer I navigated to canvas and ran a `wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-desktop.sh` the xubuntu [Script](https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-desktop.sh) that was provided 
+- I then shut the machine down and changed the adapter to: 
