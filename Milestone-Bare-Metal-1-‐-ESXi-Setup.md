@@ -152,4 +152,19 @@ Select the `pFsense ` ISO we downloaded earlier!
 ##### xubuntu Install: 
 - For this install, I just did the minimal version. I erased the disk then installed + created a account. 
 - Once on the computer I navigated to canvas and ran a `wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-desktop.sh` the xubuntu [Script](https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-desktop.sh) that was provided 
-- I then shut the machine down and changed the adapter to: 
+---
+Note! This script does download remote chrome desktop. Once the computer is configured set this up.
+---
+- I then shut the machine down and changed the adapter to 480-WAN if it is not on this adapter already
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/6debff18-028b-4825-b659-ca923c44af65)
+
+- Once I started the VM I changed the hostname: `hostnamectl set-hostname xubuntu-mgmt`
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/49ea43f9-e8ad-4b1f-8fca-5623046ad9f9)
+
+- Then I edited the wired connection: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/56a09b9f-b084-4566-9a25-61f97ad268a9)
+
+- Note the search domain is what you set it on your fw.  
