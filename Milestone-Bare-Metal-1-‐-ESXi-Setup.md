@@ -174,3 +174,16 @@ Note! This script does download remote chrome desktop. Once the computer is conf
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/56a09b9f-b084-4566-9a25-61f97ad268a9)
 
 - Note the search domain is what you set it on your fw.  
+--- 
+### Deliverables: 
+- Tracepath: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/690ba9c5-2129-4281-8180-9e31f099a34d)
+
+- IP Config: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/8b8e3dbf-57cb-43a7-9821-e02313eef322)
+
+- Successful browse to champlain: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/ce0950dd-6ab4-4588-9c96-3747c3fb332a)
