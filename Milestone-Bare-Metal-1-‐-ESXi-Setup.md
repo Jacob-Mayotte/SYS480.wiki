@@ -139,6 +139,7 @@ Select the `pFsense ` ISO we downloaded earlier!
 
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/8532a297-c5cd-4373-966f-514602030084)
 
+- We will finish this later once xubuntu mgmt is configured because the web version of pFsense is amazing! 
 ---
 ### Creating + Configuring 480-WAN xubuntu VM: 
 
@@ -151,7 +152,12 @@ Select the `pFsense ` ISO we downloaded earlier!
 
 ##### xubuntu Install: 
 - For this install, I just did the minimal version. I erased the disk then installed + created a account. 
-- Once on the computer I navigated to canvas and ran a `wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-desktop.sh` the xubuntu [Script](https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-desktop.sh) that was provided 
+- Once on the computer I navigated to canvas and ran a `wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-desktop.sh` the xubuntu [Script](https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-desktop.sh) that was provided - to run the script navigate to its location and: `./filename`
+- Before running the script though navigate to the web version of pFsense: `https://10.0.17.2/`
+- Go through the setup wizard, ideally your config will look something like this: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/b34c80aa-a3ab-4255-afe1-675eff7d9708)
+
 ---
 Note! This script does download remote chrome desktop. Once the computer is configured set this up.
 ---
