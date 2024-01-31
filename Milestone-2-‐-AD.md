@@ -1,0 +1,26 @@
+### Goal of the Assignment: 💡Milestone 1 should be completed, we are going to augment our architecture further by deploying Windows Domain Controller. and vCenter.  Additionally, we will begin managing our Hypervisor from xubuntu-wan.
+
+- Please take a snapshot of xubunutu mgmt at this point
+
+### Upload the ISO: 
+- Navigate to the x drive and add the server eval & vmcenter isos to the iso DB. 
+
+
+Config of Windows Server: 
+- Pulled ISO from the X:Drive and popped it into the data store
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/f86576d7-a4d8-4bd2-b6c6-acb53a794bad)
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/e4d2a379-0e0a-40b8-9764-256fba0241ee)
+
+- Select start and select the CD-rom to start fropm since our ISO is there
+- Go through install wizard, select: `Windows Server 2019 Standard (Desktop Experience)`
+- Select: `Custom Windows Install (Advanced)`
+- Select drive 0 and select install. Windows will now install on tbhe machine on drive 0. 
+--- 
+- Once the machine starts you will be prompted for a admin password = DO NOT SET A PASSWORD!!!! sysprep may open, DO NOT CLOSE IT!!!!! Instead press: CTRL + SHIFT + F3
+- This will enter audit mode. Once we are in this mode change open up windows powershell via admin and enter: `sconfig`
+1. Date & Time --> US EAST
+2. Set Win Update
+3. Search for Windows updates and install them!
+---
