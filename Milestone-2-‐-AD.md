@@ -37,4 +37,11 @@ Config of Windows Server:
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/a25630ff-fdc7-4fac-90bf-4866ef1b6fcf)
 
 4. Once the install is finished the wizard will ask if you want to restart the machine say: `yes`! 
-5. 
+5. Now you have VMware configured
+---
+1. Ran a wget to retrieve the script provided in the lab:  
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/5b1286ec-3454-47c1-bf83-133b836374a1)
+
+`wget https://tinyurl.com/480sysprep -OutFile windows-prep.ps1`
+
