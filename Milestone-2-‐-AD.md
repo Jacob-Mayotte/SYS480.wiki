@@ -1,3 +1,6 @@
+ESXI address: 192.168.7.34
+Use RCD for xubuntu Jacob!
+
 ### Goal of the Assignment: 💡Milestone 1 should be completed, we are going to augment our architecture further by deploying Windows Domain Controller. and vCenter.  Additionally, we will begin managing our Hypervisor from xubuntu-wan.
 
 - Please take a snapshot of xubunutu mgmt at this point
