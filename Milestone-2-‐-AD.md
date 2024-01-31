@@ -22,5 +22,19 @@ Config of Windows Server:
 - This will enter audit mode. Once we are in this mode change open up windows powershell via admin and enter: `sconfig`
 1. Date & Time --> US EAST
 2. Set Win Update
-3. Search for Windows updates and install them!
+3. Search for Windows updates and install them! Do this twice! 
 ---
+- Now since the updates are installed we can install VMware tools: 
+1. Go to ESXI and right click the box like so: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/66ccad83-24a2-47ac-9600-23977a2872fa)
+
+(Right clicked on the box and went to console then added VMRC)
+
+2. Restart the box and navigate to file manager
+3. Go to the D: drive and select `setup64` and lkewt it run. Choose typical as download type and let it install! 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/a25630ff-fdc7-4fac-90bf-4866ef1b6fcf)
+
+4. Once the install is finished the wizard will ask if you want to restart the machine say: `yes`! 
+5. 
