@@ -45,3 +45,12 @@ Config of Windows Server:
 
 `wget https://tinyurl.com/480sysprep -OutFile windows-prep.ps1`
 
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/cbf2a6f5-2f73-4b19-bdd6-b0a9077b8da4)
+
+`notepad .\windows-prep.ps1` // opens up the file so we can comment out the following lines: 
+
+Commented: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/a8b87019-7b6a-4492-9279-56419baa3bb3)
+
+
