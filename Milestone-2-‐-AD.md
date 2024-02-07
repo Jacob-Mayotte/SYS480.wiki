@@ -177,5 +177,23 @@ Connection:
 - `Set-DhcpServerv4Scope -ScopeId 10.0.17.0 -LeaseDuration 1.00:00:00` // sets dhcp lease
 - `Set-DhcpServerv4OptionValue -ScopeID 10.0.17.0 -DnsDomain "jacob.local" -DnsServer 10.0.17.4 -Router 10.0.17.2` // Sets option vals
 - `Add-DhcpServerInDC -DnsName "jacob.local" -IpAddress 10.0.17.4` // sets DC
-- ``
-- ``
+- Now just go to xubuntu mgmt and make sure the adapter is 480-wan. PLEASE NOTE! I COULD NOT RESOLVE `nslookup 480-fw.jacob.local` at first!!! Slammed my head for awhile. Delete the network config entirely. Disconnect it once or twice, the xubuntu network adapter has a tendency to get, 'sticky'
+- Also had a small shcp issue: `dhclient -r` fixed this
+
+
+To see if your mgmt box is domain joined: https://serverfault.com/questions/701184/find-if-linux-machine-is-domain-joined 
+
+
+Testing: 
+FROM xubuntu: 
+- `ip a`
+- `nslookup jacob.local`
+- `ping -c 1 480-fw`
+- `nslookup 10.0.17.3`
+- `nslookup dc1-jacob`
+Now SSH into the domain admin: `ssh jacob-adm@dc1(10.0.17.4)`
+`whoami`
+- `Get-DnsServerResourceRecord -ZoneName jacob.local -RRType A | Format-Table`
+- `Get-DnsServerResourceRecord -ZoneName 17.0.10.in.arpa -RRType PTR | Format-Table`
+- `Get-DhcpServerv4Scope`
+Now RDP into your dc1 w domain named admin via remmina
