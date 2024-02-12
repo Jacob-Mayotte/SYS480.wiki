@@ -77,3 +77,5 @@ Datacenter creation:
 4. WooHooooo!
 
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/0d82206c-74cf-4d6e-92d9-e97d04585c8c)
+
+Deliverable video: https://drive.google.com/file/d/1stOdWXr8wM0yHDxR0Kd95o90QDxTcGxR/view?usp=sharing
