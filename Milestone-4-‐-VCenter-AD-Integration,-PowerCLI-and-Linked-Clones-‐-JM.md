@@ -21,7 +21,6 @@ Storage Provider" -KeyLength 2048 -HashAlgorithmName SHA512 -CACommonName "jacob
 
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/a17cfb70-c76e-46bd-a3a7-c7d020ffdba2)
 
-
 - ``
 1.2   Requires DC1 reboot: // Join vcenter to Domain
 - Reboot vcenter appliance (this is not just power on/off VM!)
@@ -32,6 +31,22 @@ Storage Provider" -KeyLength 2048 -HashAlgorithmName SHA512 -CACommonName "jacob
 - Right click the machine and press `Restart Node`
 
 - Add new SSO Provider via vCenter (AD over LDAP)
+- NOTE! To retrieve the cert: 
+- `openssl s_client -connect dc1-jacob.jacob.local:636 -showcerts`
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/51db79ef-cd63-4d33-a29e-bea369d6f0e7)
+
+! NOTE THAT THIS FAILED AT FIRST. I  navigated to dc1 and logged out of deployer and into my named admin user! This fixe3d it somehow providing: 
+
+- Ran the same command after doing the login to the named admin user. Retrieve the cert: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/547ffa17-217d-41c0-a6cf-2854aef8b9a0)
+
+- Now go to xubuntu mgmt and right click on the desktop to create a new text file, change the extension to: `.cert` so the file was: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/502734ee-58b3-45a0-91ed-f800b830b311)
+
+- Now follow the following steps: NOTE! The autofill that occurs on vcenter since we constructed the relationship. 
 
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/34045db4-0294-4ff1-9e9f-ecf2b806df15)
 
