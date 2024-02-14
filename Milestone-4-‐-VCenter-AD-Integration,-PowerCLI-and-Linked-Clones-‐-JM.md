@@ -31,9 +31,7 @@ Storage Provider" -KeyLength 2048 -HashAlgorithmName SHA512 -CACommonName "jacob
 
 - Right click the machine and press `Restart Node`
 
-1.3   Research this command and it’s parameters and include a description breakdown in your techjournal:
----
-
+- Add new SSO Provider via vCenter (AD over LDAP)
 
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/34045db4-0294-4ff1-9e9f-ecf2b806df15)
 
