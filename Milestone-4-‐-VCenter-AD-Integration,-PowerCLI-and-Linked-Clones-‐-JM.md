@@ -33,14 +33,17 @@ Storage Provider" -KeyLength 2048 -HashAlgorithmName SHA512 -CACommonName "jacob
 
 1.3   Research this command and it’s parameters and include a description breakdown in your techjournal:
 ---
-Sources: 
-- https://mikefrobbins.com/2014/11/20/use-powershell-to-install-active-directory-certificate-services/ // ErrorID explained when initial install occurs
-- 
+
 
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/34045db4-0294-4ff1-9e9f-ecf2b806df15)
 
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/6c885ffc-23bb-430e-a28f-d67bc196c748)
 
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/2a8992cc-4f90-450c-abe1-d1f937318625)
 
+Sources: 
+- https://mikefrobbins.com/2014/11/20/use-powershell-to-install-active-directory-certificate-services/ // ErrorID explained when initial install occurs
+- 
 ### Milestone 4.2: 
 ---
 ### Milestone 4.3: 
