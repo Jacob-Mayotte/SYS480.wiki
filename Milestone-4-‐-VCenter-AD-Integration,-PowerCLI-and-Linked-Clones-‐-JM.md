@@ -118,6 +118,18 @@ OKAY Test time:
 
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/02f42181-faec-4e47-a114-3e19ffddfcb9)
 
+So now I had to create some linked clones to create base VMs for our current VMs... I followed Devins video for DC1: [Video](https://drive.google.com/file/d/1QI9hFYprjYJ2Zrel1_W3v6BT-6fhaXV8/view)
 
+Then I used my own script which was heavily inspired by the video/ [Devins Script](https://greenmountaincyber.com/docs/topics/vmware/powercli/extracting-snapshots/). Please see the script: https://github.com/Jacob-Mayotte/SYS480/blob/main/cloner.ps1 
+
+I ran the script for both 480-fw & xubuntumgmt
 ---
 ### Milestone 4.3: 
+
+Completed this milestone by following: [Devins Guide](https://greenmountaincyber.com/docs/topics/vmware/base-vms/ubuntu-server/)
+
+Retrieved the LTS version of Ubuntu-server download here: https://mu.releases.ubuntu.com/22.04.1/
+
+For reference: 
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/03cd99a4-bf40-4494-a60e-abeff53a1967)
+
