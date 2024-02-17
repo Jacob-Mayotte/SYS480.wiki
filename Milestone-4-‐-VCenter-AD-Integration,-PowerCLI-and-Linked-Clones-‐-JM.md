@@ -133,3 +133,15 @@ Retrieved the LTS version of Ubuntu-server download here: https://mu.releases.ub
 For reference: 
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/03cd99a4-bf40-4494-a60e-abeff53a1967)
 
+Config of machine: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/a36518d1-94de-431d-8637-4811f897f64e)
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/1482cd67-2203-471b-9e64-e35ff1e90124)
+
+User: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/3ef2c205-b00e-41d0-a412-fea4af6e4f8c)
+
+NOTE! ISO!!!!!! I just created a new VM via the GUI as seen above, then I pressed start and went thru the install wizard. The network adapter was moved to 480-WAN and immediately received a DCHPv4 addr. 
+ 
