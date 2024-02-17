@@ -144,4 +144,10 @@ User:
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/3ef2c205-b00e-41d0-a412-fea4af6e4f8c)
 
 NOTE! ISO!!!!!! I just created a new VM via the GUI as seen above, then I pressed start and went thru the install wizard. The network adapter was moved to 480-WAN and immediately received a DCHPv4 addr. 
- 
+
+Final: 
+- Hostname: `xubuntu-server`
+- Username: `rangeuser`
+- Network Config: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/87062782-d345-4f84-b510-2f3ac63df6a7)
