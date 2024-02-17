@@ -63,10 +63,61 @@ Now we can login with the domain user:
 
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/2c9359fa-f156-4031-9045-2f05fbb912af)
 
-
 Sources: 
 - https://mikefrobbins.com/2014/11/20/use-powershell-to-install-active-directory-certificate-services/ // ErrorID explained when initial install occurs
-- 
-### Milestone 4.2: 
+---
+### Milestone 4.2:
+---
+
+#### First I installed the required dependencies for Ansible on mgmt: [SOURCE](https://greenmountaincyber.com/docs/topics/vmware/powercli/xubuntu-dependencies/)
+```
+sudo apt install sshpass python3-paramiko git
+sudo apt-add-repository ppa:ansible/ansible
+sudo apt update
+sudo apt install ansible
+ansible --version
+```
+Followed by: 
+```
+cat >> ~/.ansible.cfg << EOF                                                               
+[defaults]
+host_key_checking = false
+EOF
+```
+
+#### Installed the PowerCLI dependencies on mgmt still!: 
+```
+sudo snap install powershell --classic
+pwsh
+// Once you enter PS session run: 
+Write-Host $PSVersionTable
+```
+
+For example: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/19045caf-d88e-4e7d-b9b7-cae4c0c7381a)
+
+Now I had to install the PowerCLI Libraries: 
+```
+Install-Module VMware.PowerCLI -Scope CurrentUser
+Get-Module VMware.PowerCLI -ListAvailable
+Set-PowerCLIConfiguration -InvalidCertificateAction Ignore
+Set-PowerCLIConfiguration -Scope User -ParticipateInCEIP $false
+```
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/98c7495f-d777-4c33-b687-6041760c21e1)
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/9ee08021-bde3-4900-ad0c-34f5d8b612e7)
+
+Above screenshots for future reference, just reply yes to this `Y`
+
+Leave the PS session and return to ubuntu CLI: `sudo apt install remmina onboard` & `sudo snap install code --classic`
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/39fdf206-1bc9-46aa-8c36-82dfc63dec0b)
+
+OKAY Test time: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/02f42181-faec-4e47-a114-3e19ffddfcb9)
+
+
 ---
 ### Milestone 4.3: 
