@@ -96,4 +96,55 @@ function 480Connect([string] $server)
 
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/a2d146ad-8ceb-4f61-b83d-430161ad633f)
 
-9. 
+9. 480driver.ps1 creation via terminal: 
+- Create a new powershell file: `touch 480driver.ps1`
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/632f245a-b1bc-42d5-95a7-99b0e5ecd285)
+
+- Add the above, ctrl + s and then test it in the terminal: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/b1390944-c46d-4ff6-a52c-ba241f9de726)
+
+10. json file creation: touch `480.json` via terminal
+- Similiar to last step but with `480.json`: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/f980a29c-0af0-49af-b774-ac31373a78b8)
+
+- `CTRL = S` // save that thang locally. 
+
+11. New function in `480-utils.psm1`
+
+```
+function Get-480Config([string]$config_path) 
+{
+    Write-Host "Reading " $config_path
+    $conf=$null
+    if(Test-Path $config_path)
+    {
+        $conf= (Get-Content -Path $config_path -Raw | ConvertFrom-Json)
+        $msg = "Using Configuration at {0}" -f $config_path
+        Write-Host -ForegroundColor Green $msg
+    } else
+    {
+        Write-Host "No configuration found at $config_path" -ForegroundColor Yellow
+    }
+    return $conf
+}
+```
+
+- `CTRL + S` 
+- Perform the following: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/cc4ef448-9039-40a1-9e21-5dc49f302cfa)
+
+- Fortunately, this worked. Copy that path that is seen under the most recent pwd, this will assist in the next step. 
+
+12. Navigate to `480drivers.ps1` to add recent changes: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/2b8204a5-6d5d-4b6f-a5a5-27e1d1891877)
+
+- Test this after ripping a good ol' local save : `./480drivers.ps1`
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/7bcbafb3-bf49-4543-8dc6-795a368947c9)
+
+13. 
