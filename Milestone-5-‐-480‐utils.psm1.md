@@ -10,6 +10,21 @@
 
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/4b1b6d59-b47b-403a-9bad-f32ef42783fb)
 ---
+#### Setup GitHub Connection: [Source](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account)
+- I followed GitHubs documentation to create a new SSH key. 
+
+- `ssh-keygen -t ed25519` // Creates a new key-pair
+- `ssh-add ~/.ssh/id_ed25519`
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/914eb805-3970-42cf-8b7e-d1485ee88bf5)
+
+- To add the key to my GitHub I followed [Source](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account). 
+- Then I logged into my github and cloned the repo: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/636a1dc2-35d9-48ee-bbe9-76a7474268b3)
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/764b0390-e3af-4c94-8bc1-7fe660b0be98)
+
 ### Build a Module Skeleton: 
 
 
