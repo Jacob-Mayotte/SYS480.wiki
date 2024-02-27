@@ -76,3 +76,24 @@ NOTE!! This can be checked at any time with: `$env:PSModulePath`
 
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/b1d0a4dd-a5cf-4eb4-bcd2-b36eab7d5535)
 
+8. Added new function 480Connect and executed it: 
+```
+User
+function 480Connect([string] $server)
+{
+    $connection = $global:DefaultVIServer
+    # Questions if we are connected or not: 
+    if ($connection){
+        $msg = "Already Connected to: {0}" -f $connection
+
+        Write-Host -ForegroundColor Green $msg
+    }else {
+        $connection = Connect-VIServer -Server $server 
+    }
+}
+```
+- After adding this function to the `480-utils.psm1` file I made sure to press `CTRL + S` to save the file locally, then I ran in the terminal: `Import-Module '480-Utils' -Force`: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/a2d146ad-8ceb-4f61-b83d-430161ad633f)
+
+9. 
