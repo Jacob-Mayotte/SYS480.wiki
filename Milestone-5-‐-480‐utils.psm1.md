@@ -24,7 +24,9 @@
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/636a1dc2-35d9-48ee-bbe9-76a7474268b3)
 
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/764b0390-e3af-4c94-8bc1-7fe660b0be98)
+- [This is always nice to remind yourself about, GitHub Repo CLI Explained.](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository)
 
 ### Build a Module Skeleton: 
-
+- Followed Devins video. 
+ 
 
