@@ -66,4 +66,13 @@ function 480Banner()
  
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/7039a9c8-e57e-4bf8-a941-6fe412f12448)
 
-This command was  run in the terminal in VS, when it was initially executed VSCode asked if it could open a file which I allowed. I then added the `= $env:PSModulePath + ":/home/jacob/SYS480/modules` to the line which is seen in the screenshot above. 
+This command was run in the terminal in VS, when it was initially executed VSCode asked if it could open a file, and allow it. I then added the `= $env:PSModulePath + ":/home/jacob/SYS480/modules` to the line, seen in the screenshot above. 
+
+NOTE!! This can be checked at any time with: `$env:PSModulePath`
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/41db3608-b3d9-43cf-8f2e-a62c02b5457e)
+
+7. Imported the 480-utils mod: `Import-Module '480-utils' -Force` & executed the function 480Banner: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/b1d0a4dd-a5cf-4eb4-bcd2-b36eab7d5535)
+
