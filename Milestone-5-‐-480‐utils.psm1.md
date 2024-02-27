@@ -28,5 +28,42 @@
 
 ### Build a Module Skeleton: 
 - Followed Devins video. 
- 
 
+- VSCode was installed in the last lab but for reference: 
+`sudo snap install code --classic`
+
+Things done throughout the video: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/4df4a488-74d1-4c20-a960-6f0e9a408180)
+
+1. Set up directories: 
+
+`mkdir modules`
+
+`mkdir 480-utils`
+
+2. Module-Manifest Command + Files Created: 
+
+`New-ModuleManifest -Path .\480-utils.psd1 -Author 'Jacob-Mayotte' -CompanyName 'SYS480' -RootModule '480-utils.psm1' -Description 'vsphere automation module for DevOps-480'`
+
+`touch 480-utils.psm1`
+
+3. `code .` // opens VSCode within standing directory. 
+
+4. VSCode Open 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/29c753ee-5c55-4b11-93e8-8c41ff671ec4)
+
+5. First Function in our `.psm` file: 
+```
+function 480Banner() 
+{
+    Write-Host "Hello SYS480-Devops"
+}
+```
+
+6. Changed the VSCode `$profile` with: `code $profile`
+ 
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/7039a9c8-e57e-4bf8-a941-6fe412f12448)
+
+This command was  run in the terminal in VS, when it was initially executed VSCode asked if it could open a file which I allowed. I then added the `= $env:PSModulePath + ":/home/jacob/SYS480/modules` to the line which is seen in the screenshot above. 
