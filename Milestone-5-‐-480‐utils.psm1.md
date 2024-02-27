@@ -146,5 +146,46 @@ function Get-480Config([string]$config_path)
 - Test this after ripping a good ol' local save : `./480drivers.ps1`
 
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/7bcbafb3-bf49-4543-8dc6-795a368947c9)
+---
+### SelectVM Function: 
+- In `480-utils.psm1` add the following function: 
 
-13. 
+```
+Function Select-VM([string] $folder)
+{
+    $selected_vm=$null
+    try 
+    {
+        $vms = Get-VM -Location $folder
+        $index = 1
+        foreach($vm in $vms)
+        {
+            Write-Host [$index] $vm.name
+            $index+=1
+        }
+        $pick_index = Read-Host "Which index number [x] do you wish to pick?"
+        # 480-TODO Need to deal with an invalid index (consider making this check a function)
+        $selected_vm = $vms[$pick_index -1]
+        Write-Host "You picked " $selected_vm.Name
+        # note this is a full on vm object that we can interract with!
+        return $selected_vm    
+    }
+    catch 
+    {
+        Write-Host "Invalid Folder: $folder" -ForegroundColor Red    <#Do this if a terminating exception happens#>
+    }
+        
+}
+```
+
+- Okay once finished adding the function rip a local save. Now in the terminal import the module and test the function: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/1ee5ce19-33d3-4a7a-a1e4-d47f23aa873c)
+
+- This fortunately works so we added a variable to 480.json:
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/57100e2b-71c8-47e4-8643-0da185c34794)
+
+- Then added the command into 480driver.ps1: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/96000b07-ef66-4dee-9219-8c37ad5cba0f)
