@@ -189,3 +189,14 @@ Function Select-VM([string] $folder)
 - Then added the command into 480driver.ps1: 
 
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/96000b07-ef66-4dee-9219-8c37ad5cba0f)
+ 
+
+### Chugged away on the remaining requirements/functions: 
+- Scripts:  
+
+Sources: 
+1. [Bible](https://developer.vmware.com/docs/powercli/latest/products/vmwarevsphereandvsan/commands-index/)
+2. [Error AHndling Expl.](https://thinkpowershell.com/powershell-error-handling-techniques/)
+3. [User Guide kinda like the Bible](https://vdc-download.vmware.com/vmwb-repository/dcr-public/e7a986e5-aeab-4854-8da2-712be08635db/3baf9154-331c-4f0b-be99-b3514f0b9858/vmware-powercli-115-user-guide.pdf)
+4. [Comparison Operators Explained:](https://subscription.packtpub.com/book/cloud-and-networking/9781782170167/1/ch01lvl1sec12/retrieving-a-list-of-all-of-your-virtual-machines)
+5. 
