@@ -205,5 +205,13 @@ Sources:
 - [RegEx Tester](https://regex101.com/) This source broke down each character in the string: 
 
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/ad3c87a9-353c-4069-b70b-1ea07beeaa59)
+```
+^\d+$ is a regular expression pattern.
+^ asserts the start of the string.
+\d+ matches one or more digits (0-9).
+$ asserts the end of the string.
+So, this part checks if $pick_index is composed entirely of one or more digits.
+```
+
 7. [Example PowerCLI Scripts](https://github.com/WahlNetwork/powershell-scripts/blob/master/VMware%20vSphere/Clone-VM.ps1)
 8. [Comparison Operators](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_comparison_operators?view=powershell-7.4) 
