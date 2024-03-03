@@ -193,7 +193,7 @@ Function Select-VM([string] $folder)
 
 ### Chugged away on the remaining requirements/functions: 
 - Scripts:  
-
+1. https://github.com/Jacob-Mayotte/SYS480/tree/main/modules/480-utils
 Sources: 
 1. [Bible](https://developer.vmware.com/docs/powercli/latest/products/vmwarevsphereandvsan/commands-index/)
 2. [Error AHndling Expl.](https://thinkpowershell.com/powershell-error-handling-techniques/)
