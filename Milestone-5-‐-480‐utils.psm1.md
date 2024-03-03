@@ -200,3 +200,10 @@ Sources:
 3. [User Guide kinda like the Bible](https://vdc-download.vmware.com/vmwb-repository/dcr-public/e7a986e5-aeab-4854-8da2-712be08635db/3baf9154-331c-4f0b-be99-b3514f0b9858/vmware-powercli-115-user-guide.pdf)
 4. [Comparison Operators Explained:](https://subscription.packtpub.com/book/cloud-and-networking/9781782170167/1/ch01lvl1sec12/retrieving-a-list-of-all-of-your-virtual-machines)
 5. [snapshots expl.](https://developer.vmware.com/docs/powercli/latest/vmware.vimautomation.core/commands/get-snapshot/#Default)
+6. Explanation of crazy RegEx string ChatGPT provided me for input validation in functions: `'^\d+$'` 
+- [FreeCodeCamp Expl. Metacharacters - /d specifically](https://www.freecodecamp.org/news/what-does-d-mean-in-regex/)
+- [RegEx Tester](https://regex101.com/) This source broke down each character in the string: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/ad3c87a9-353c-4069-b70b-1ea07beeaa59)
+7. [Example PowerCLI Scripts](https://github.com/WahlNetwork/powershell-scripts/blob/master/VMware%20vSphere/Clone-VM.ps1)
+8. [Comparison Operators](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_comparison_operators?view=powershell-7.4) 
