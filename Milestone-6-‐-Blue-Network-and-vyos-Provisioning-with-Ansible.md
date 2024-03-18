@@ -50,7 +50,8 @@ function Get-IP
                 Write-Host "VM Name: $($selectedVM.Name)"
                 Write-Host "IP Address: $ipAddress"
                 Write-Host "MAC Address: $macAddress"
-            } else {
+            } else 
+            {
                 Write-Host "No network adapter found for VM '$($selectedVM.Name)'." -ForegroundColor Yellow
             }
         }
@@ -63,11 +64,10 @@ function Get-IP
 Sources: 
 - https://developer.vmware.com/docs/powercli/latest/vmware.vimautomation.core/commands/get-networkadapter/#VirtualDeviceGetter
 - https://communities.vmware.com/t5/ESXi-Discussions/Quick-way-to-gather-all-VM-guest-names-and-IP-addresses/td-p/1330279 // Get all IP's explained
-- 
-
 
 ### Milestone 6.2: blueX-fw &more util functions
 
+Cloning Feature 
 ### Miletsone 6.3: Ansible Ping
 
 ### Milestone 6.4: vyos config's
