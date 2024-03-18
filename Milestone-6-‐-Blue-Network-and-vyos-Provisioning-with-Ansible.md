@@ -2,12 +2,69 @@
 
 ### Milestone 6.1: BlueX Networking
 
-Requirements: 
+Requirements:
 
+Add a new function (e.g. called New-Network) that creates a Virtual Switch and Portgroup
 
 ```
+function new_Network {
+    try {
+        # Prompt the user for the new network name
+        $netName = Read-Host -Prompt "Please Enter the new Network name"
+
+        # Create the switch
+        New-VirtualSwitch -Name $netName -VMHost $conf.esxi_host -ErrorAction Stop
+
+        # Create the port group
+        New-VirtualPortGroup -Name $netName -VirtualSwitch $netName -ErrorAction Stop
+
+        Write-Host "Network '$netName' created successfully." -ForegroundColor Green
+    } catch {
+        Write-Host "Error: $_" -ForegroundColor Red
+    }
+}
+```
+Sources: 
+- https://developer.vmware.com/docs/powercli/latest/vmware.vimautomation.core/commands/new-virtualswitch/#Default
+- https://developer.vmware.com/docs/powercli/latest/vmware.vimautomation.core/commands/new-virtualportgroup/#Default
+
+Add a new function (e.g. called Get-IP) to get the IP, vm name and MAC address from the first interface of a named VM.
 
 ```
+function Get-IP 
+{
+    try {
+        # Prompt user to select a VM
+        $selectedVM = Select-VM -folderName $conf.vm_folder
+        
+        if ($selectedVM) {
+            # Get the first network adapter of the selected VM
+            $networkAdapter = $selectedVM | Get-NetworkAdapter | Select-Object -First 1
+
+            if ($networkAdapter) {
+                # Get the IP, VM name, and MAC address
+                $ipAddress = $selectedVM.Guest.IPAddress[0]
+                $macAddress = $networkAdapter.MacAddress
+
+                # Debug info
+                Write-Host "VM Name: $($selectedVM.Name)"
+                Write-Host "IP Address: $ipAddress"
+                Write-Host "MAC Address: $macAddress"
+            } else {
+                Write-Host "No network adapter found for VM '$($selectedVM.Name)'." -ForegroundColor Yellow
+            }
+        }
+    } catch 
+    {
+        Write-Host "Error: $_" -ForegroundColor Red
+    }
+}
+```
+Sources: 
+- https://developer.vmware.com/docs/powercli/latest/vmware.vimautomation.core/commands/get-networkadapter/#VirtualDeviceGetter
+- https://communities.vmware.com/t5/ESXi-Discussions/Quick-way-to-gather-all-VM-guest-names-and-IP-addresses/td-p/1330279 // Get all IP's explained
+- 
+
 
 ### Milestone 6.2: blueX-fw &more util functions
 
