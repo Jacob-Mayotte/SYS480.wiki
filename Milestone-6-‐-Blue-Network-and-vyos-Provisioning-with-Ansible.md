@@ -67,7 +67,18 @@ Sources:
 
 ### Milestone 6.2: blueX-fw &more util functions
 
-Cloning Feature 
+Deliverable 2: This was easy. I just ran my driver file and created a new VM named: `Blue1-FW`
+
+Deliverable 3: Create a utility function within 480-utils.ps1 that will start a VM or VMs with by name. Add functions to start and stop VMs
+
+```
+```
+
+Sources:
+- https://developer.vmware.com/docs/powercli/latest/vmware.vimautomation.core/commands/start-vm/#Default
+- https://developer.vmware.com/docs/powercli/latest/vmware.vimautomation.core/commands/stop-vm/#Default
+- 
+
 ### Miletsone 6.3: Ansible Ping
 
 ### Milestone 6.4: vyos config's
