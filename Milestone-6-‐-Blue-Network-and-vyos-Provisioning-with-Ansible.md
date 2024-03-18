@@ -69,15 +69,52 @@ Sources:
 
 Deliverable 2: This was easy. I just ran my driver file and created a new VM named: `Blue1-FW`
 
-Deliverable 3: Create a utility function within 480-utils.ps1 that will start a VM or VMs with by name. Add functions to start and stop VMs
+Deliverable 3: Create a utility function within 480-utils.ps1 that will start a VM or VMs with by name. Add functions to start and stop VMs. Used a switch statement:
 
 ```
+function manage_Power
+{
+    try 
+    {
+        # Prompt user to select a VM
+        $selectedVM = Select-VM -folderName $conf.vm_folder
+
+        if ($selectedVM) {
+            # Prompt user to select a power operation
+            $powerOperation = Read-Host -Prompt "Enter the power operation (start, stop, restart)"
+
+            # Perform the power operation based on the user input
+            switch ($powerOperation) {
+                "start" {
+                    Start-VM -VM $selectedVM -Confirm:$false
+                    Write-Host "VM '$($selectedVM.Name)' started successfully." -ForegroundColor Green
+                }
+                "stop" {
+                    Stop-VM -VM $selectedVM -Confirm:$false
+                    Write-Host "VM '$($selectedVM.Name)' stopped successfully." -ForegroundColor Green
+                }
+                "restart" {
+                    Restart-VM -VM $selectedVM -Confirm:$false
+                    Write-Host "VM '$($selectedVM.Name)' restarted successfully." -ForegroundColor Green
+                }
+                default {
+                    Write-Host "Invalid power operation. Please enter a valid operation (start, stop, restart)." -ForegroundColor Red
+                }
+            }
+        }
+    } catch 
+    {
+        Write-Host "Error: $_" -ForegroundColor Red
+    }
+}
 ```
 
 Sources:
 - https://developer.vmware.com/docs/powercli/latest/vmware.vimautomation.core/commands/start-vm/#Default
 - https://developer.vmware.com/docs/powercli/latest/vmware.vimautomation.core/commands/stop-vm/#Default
-- 
+- https://lazyadmin.nl/powershell/powershell-switch-statement/
+
+
 
 ### Miletsone 6.3: Ansible Ping
 
