@@ -4,7 +4,7 @@
 
 Requirements:
 
-Add a new function (e.g. called New-Network) that creates a Virtual Switch and Portgroup
+**Add a new function (e.g. called New-Network) that creates a Virtual Switch and Portgroup**
 
 ```
 function new_Network {
@@ -28,7 +28,7 @@ Sources:
 - https://developer.vmware.com/docs/powercli/latest/vmware.vimautomation.core/commands/new-virtualswitch/#Default
 - https://developer.vmware.com/docs/powercli/latest/vmware.vimautomation.core/commands/new-virtualportgroup/#Default
 
-Add a new function (e.g. called Get-IP) to get the IP, vm name and MAC address from the first interface of a named VM.
+**Add a new function (e.g. called Get-IP) to get the IP, vm name and MAC address from the first interface of a named VM.**
 
 ```
 function Get-IP 
@@ -67,9 +67,9 @@ Sources:
 
 ### Milestone 6.2: blueX-fw &more util functions
 
-Deliverable 2: This was easy. I just ran my driver file and created a new VM named: `Blue1-FW`
+**Deliverable 2:** This was easy. I just ran my driver file and created a new VM named: `Blue1-FW`
 
-Deliverable 3: Create a utility function within 480-utils.ps1 that will start a VM or VMs with by name. Add functions to start and stop VMs. Used a switch statement:
+**Deliverable 3:** Create a utility function within 480-utils.ps1 that will start a VM or VMs with by name. Add functions to start and stop VMs. Used a switch statement:
 
 ```
 function manage_Power
@@ -114,7 +114,17 @@ Sources:
 - https://developer.vmware.com/docs/powercli/latest/vmware.vimautomation.core/commands/stop-vm/#Default
 - https://lazyadmin.nl/powershell/powershell-switch-statement/
 
+**Deliverable 4:** Create a utility function called Set-Network within 480-utils.ps1 that sets a virtual machine network adapter to the network of your choice. Add a function (e.g. Called Set-Network)  that lets you set the network on the different interfaces on a VM. 
 
+```
+
+```
+
+Sources: 
+- https://developer.vmware.com/docs/powercli/latest/vmware.vimautomation.core/commands/get-virtualnetwork/#Default
+- https://developer.vmware.com/docs/powercli/latest/vmware.vimautomation.core/commands/get-networkadapter/#VirtualDeviceGetter
+- https://developer.vmware.com/docs/powercli/latest/vmware.vimautomation.core/commands/set-networkadapter/#Default
+- 
 
 ### Miletsone 6.3: Ansible Ping
 
