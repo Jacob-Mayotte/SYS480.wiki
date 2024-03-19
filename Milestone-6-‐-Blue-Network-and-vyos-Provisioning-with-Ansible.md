@@ -65,6 +65,13 @@ Sources:
 - https://developer.vmware.com/docs/powercli/latest/vmware.vimautomation.core/commands/get-networkadapter/#VirtualDeviceGetter
 - https://communities.vmware.com/t5/ESXi-Discussions/Quick-way-to-gather-all-VM-guest-names-and-IP-addresses/td-p/1330279 // Get all IP's explained
 
+#### Demo
+
+Show the two new functions... well functioning! 
+- Run the New-Network function, show new network in GUI
+- Run Get-IP, explain headache of issue here. Code works for some VM's while it wont for others. 
+
+
 ### Milestone 6.2: blueX-fw &more util functions
 
 **Deliverable 2:** This was easy. I just ran my driver file and created a new VM named: `Blue1-FW`
@@ -185,9 +192,32 @@ Sources:
 - https://developer.vmware.com/docs/powercli/latest/vmware.vimautomation.core/commands/get-virtualnetwork/#Default
 - https://developer.vmware.com/docs/powercli/latest/vmware.vimautomation.core/commands/get-networkadapter/#VirtualDeviceGetter
 - https://developer.vmware.com/docs/powercli/latest/vmware.vimautomation.core/commands/set-networkadapter/#Default
+
+#### Demo: 
+- Create a linked clone from Vyos VM, then create a new VM called: `FW-Blue1`
+- Sets a virtual machine network adapter to the network of your choice - In your video, demonstrate this against the internal eth1 interface on fw-blue1.
+- Show the power function! 
 - 
 
 ### Miletsone 6.3: Ansible Ping
+
+Fortunately Devin provides a lot for this milestone: 
+
+Using the install guide from: https://greenmountaincyber.com/docs/topics/vmware/powercli/xubuntu-dependencies I installed Ansible
+
+```
+sudo apt install sshpass python3-paramiko git
+sudo apt-add-repository ppa:ansible/ansible
+sudo apt update
+sudo apt install ansible
+ansible --version
+```
+```
+cat >> ~/.ansible.cfg << EOF                                                               
+[defaults]
+host_key_checking = false
+EOF
+```
 
 ### Milestone 6.4: vyos config's
 
