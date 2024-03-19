@@ -117,6 +117,67 @@ Sources:
 **Deliverable 4:** Create a utility function called Set-Network within 480-utils.ps1 that sets a virtual machine network adapter to the network of your choice. Add a function (e.g. Called Set-Network)  that lets you set the network on the different interfaces on a VM. 
 
 ```
+function Set-Network 
+{
+    try 
+    {
+        # Prompt user to select a VM
+        $selectedVM = Select-VM -folderName $conf.vm_folder
+
+        if ($selectedVM) 
+        {
+            # retrieves the list of available virtual networks
+            $virtualNetworks = Get-VirtualNetwork
+
+            # Display the listr of virtual networks to the user
+            Write-Host "Available Virtual Networks:" $virtualNetworks | Format-Table -Property Name
+            # Prompt user to select a virtual network
+            $selectedNetwork = Read-Host -Prompt "Enter the name of the virtual network to set"
+
+            # Check if the selected network exists
+            if ($virtualNetworks.Name -contains $selectedNetwork) 
+            {
+                # Get the network adapter settings of the selected VM
+                $networkAdapters = $selectedVM | Get-NetworkAdapter
+
+                # Display the list of network adapters to user
+                Write-Host "Available Network Adapters for $($selectedVM.Name):"
+                $networkAdapters | Format-Table -Property Name, NetworkName
+
+                # Promept user to select a network adapter
+                Write-Host "Select the network adapter by its index:"
+                # Loop through network adapters and display them with their index
+                for ($i = 0; $i -lt $networkAdapters.Count; $i++) 
+                {
+                # Display the network adapter name and network name with their index
+                    Write-Host "[$($i + 1)] $($networkAdapters[$i].Name) - $($networkAdapters[$i].NetworkName)"
+                }
+                # Prompts the user to enter the index number of the network adapter to set
+                $selectedAdapterIndex = Read-Host -Prompt "Enter the index number of the network adapter to set"
+
+                # Check if the input is a valid number and within the range of available adapters (RegEx string match - used earlier in the script)
+                if ($selectedAdapterIndex -match '^\d+$' -and $selectedAdapterIndex -ge 1 -and $selectedAdapterIndex -le $networkAdapters.Count) 
+                {
+                    # Get the network adapter object based on the selected index
+                    $selectedAdapter = $networkAdapters[$selectedAdapterIndex - 1]
+
+                    # Set the network adapter to the selected virtual network
+                    Set-NetworkAdapter -NetworkAdapter $selectedAdapter -NetworkName $selectedNetwork
+                    Write-Host "Network adapter '$($selectedAdapter.Name)' on VM '$($selectedVM.Name)' set to '$selectedNetwork' successfully." -ForegroundColor Green
+                } else 
+                {
+                    Write-Host "Invalid index. Please enter a valid index between 1 and $($networkAdapters.Count)." -ForegroundColor Red
+                }
+            } else 
+            {
+                Write-Host "Virtual network '$selectedNetwork' not found." -ForegroundColor Red
+            }
+        }
+    } catch 
+    {
+        Write-Host "Error: $_" -ForegroundColor Red
+    }
+}
 
 ```
 
