@@ -228,5 +228,6 @@ I was really stumped here until I spoke to Ryan. I was confused because we did n
 
 - Hostname: 480-fw-vyos
 - Default creds: Username: `vyos` Password: `vyos`
+- Followed [Devin's Video](https://drive.google.com/file/d/1nZjFkuCRGf1iXQDpnzGLuf8syLOhTx9R/view)
 
 ### Deliverables: 
