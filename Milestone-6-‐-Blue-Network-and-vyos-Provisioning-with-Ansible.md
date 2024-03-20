@@ -219,6 +219,14 @@ host_key_checking = false
 EOF
 ```
 
-### Milestone 6.4: vyos config's
+### Milestone 6.4: vyos config's 
+
+
+I was really stumped here until I spoke to Ryan. I was confused because we did not have a vyos machine in place at this point, but after speaking w/ Peers/Ryan it became clear that I was supposed to create a new VM and just uppload the Vyos ISO to it. Then I would create a base image of the new vyos machine. 
+
+#### Vyos machine info: 
+
+- Hostname: 480-fw-vyos
+- Default creds: Username: `vyos` Password: `vyos`
 
 ### Deliverables: 
