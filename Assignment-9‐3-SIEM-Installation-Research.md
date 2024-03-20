@@ -40,3 +40,4 @@ Great breakdown of Ansible install. Includes a testing connection explanation.
 - https://computingforgeeks.com/deploy-wazuh-on-linux-using-ansible/
 - https://github.com/wazuh/wazuh-ansible/tree/master
 - https://tungle.ca/?p=1319
+- https://github.com/wazuh/wazuh-ansible
