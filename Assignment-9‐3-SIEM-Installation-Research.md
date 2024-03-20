@@ -107,9 +107,7 @@ Requirements: Requirements:
 - https://documentation.wazuh.com/current/deployment-options/deploying-with-ansible/index.html 
 
 
-# Take 2: 
-
-### SIEM to install: Wazuh
+### Take 2: 
 
 I decided on Wazuh because I previously installed it for another cyber course (SEC-350). I do not recall it being a nightmare - but I did it manually, without Ansible. I researched the installation of Wazuh w/ Ansible and it seems to be well documented. It can either be in a single-node or multi-node cluster, we are using the single-node cluster install. 
 
