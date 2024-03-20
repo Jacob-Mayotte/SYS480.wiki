@@ -29,7 +29,7 @@ Great breakdown of Ansible install. Includes a testing connection explanation.
 
 4. Agent installation: https://documentation.wazuh.com/current/deployment-options/deploying-with-ansible/guide/install-wazuh-agent.html
 
-## Sources: 
+## Sources Listed w/ Extermnal sources too: 
 
 - https://documentation.wazuh.com/current/deployment-options/deploying-with-ansible/index.html 
 - https://documentation.wazuh.com/current/deployment-options/deploying-with-ansible/installation-guide.html#requirements
@@ -37,4 +37,6 @@ Great breakdown of Ansible install. Includes a testing connection explanation.
 - https://documentation.wazuh.com/current/deployment-options/deploying-with-ansible/guide/install-indexer-dashboard.html
 - https://documentation.wazuh.com/current/deployment-options/deploying-with-ansible/guide/install-wazuh-manager.html
 - https://documentation.wazuh.com/current/deployment-options/deploying-with-ansible/guide/install-wazuh-agent.html
-
+- https://computingforgeeks.com/deploy-wazuh-on-linux-using-ansible/
+- https://github.com/wazuh/wazuh-ansible/tree/master
+- https://tungle.ca/?p=1319
