@@ -230,4 +230,10 @@ I was really stumped here until I spoke to Ryan. I was confused because we did n
 - Default creds: Username: `vyos` Password: `vyos`
 - Followed [Devin's Video](https://drive.google.com/file/d/1nZjFkuCRGf1iXQDpnzGLuf8syLOhTx9R/view)
 
+- Okay to really break this down for myself because I learned a ton here. I created a new vyos fw vm, completely new and then created a base snapshot/base vm. This is just a template to use for other future vyos fw's. Since I have a vyos fw now I can create a linked clone. We use the linkedcloner.ps1 file to create said linked vyos clone. I did this and created the new usable vyos fw: `fw-blue`. I need to run my script against this VM so I can set the network and show the power function in action. 
+
+New VM made: 
+
+
+
 ### Deliverables: 
