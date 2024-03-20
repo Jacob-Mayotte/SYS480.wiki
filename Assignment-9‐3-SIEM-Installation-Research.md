@@ -41,3 +41,5 @@ Great breakdown of Ansible install. Includes a testing connection explanation.
 - https://github.com/wazuh/wazuh-ansible/tree/master
 - https://tungle.ca/?p=1319
 - https://github.com/wazuh/wazuh-ansible
+
+COMPLTED TO THE BEST OF MY ABILITY AT THIS POINT _ WILLL REVISE AFTER MILESTONES ARE CAUGHT UP!!!!
