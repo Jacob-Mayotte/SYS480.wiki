@@ -230,10 +230,40 @@ I was really stumped here until I spoke to Ryan. I was confused because we did n
 - Default creds: Username: `vyos` Password: `vyos`
 - Followed [Devin's Video](https://drive.google.com/file/d/1nZjFkuCRGf1iXQDpnzGLuf8syLOhTx9R/view)
 
-- Okay to really break this down for myself because I learned a ton here. I created a new vyos fw vm, completely new and then created a base snapshot/base vm. This is just a template to use for other future vyos fw's. Since I have a vyos fw now I can create a linked clone. We use the linkedcloner.ps1 file to create said linked vyos clone. I did this and created the new usable vyos fw: `fw-blue`. I need to run my script against this VM so I can set the network and show the power function in action. 
+- Okay to really break this down for myself because I learned a ton here. I created a new vyos fw vm, completely new and then created a base snapshot/base vm. This is just a template to use for other future vyos fw's. Since I have a base vyos fw now I can create a linked clone. We use the linkedcloner.ps1 file to create said linked vyos clone. I did this and created the new usable vyos fw: `fw-blue`. I need to run my script against this VM so I can set the network and show the power function in action. 
 
-New VM made: 
+Execution of new Set_Network: 
 
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/d7c109de-26a8-4103-ae6f-49a12b91b0ae)
 
+Checking `fw-blue` networking info with the new `Get-IP` function: 
 
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/b841095a-5db0-4b99-a08e-a2e5e72b56dc)
+
+Now since the vyos-fw `fw-blue` is on the correct network I tested the ansible ping, to do this I did the following: 
+
+#### Ansible Ping on `fw-blue`
+
+1. Created the directory `SYS480` and the file `fw1-blue1-vars.txt`. 
+2. File contents: NOTE! The IP info was gathered via my Get-IP function, then the rest of the file was structured from Devins video. 
+
+```
+[vyos]
+10.0.17.102 hostname=fw-blue mac=00:50:56:bf:7a:45 wan_ip=10.0.17.200 lan_ip=10.0.5.2 network=10.0.5.0/24 nameserver=10.0.17.4 gateway=10.0.17.2
+
+[vyos:vars]
+ansible_python_interpreter=/usr/bin/python3
+```
+
+3. Review of structure: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/7354f39f-c9ec-4a0a-b472-0045dc7971df)
+
+4. Now open a bash terminal and execute the ping with our inventory file: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/ef8dffa2-0c51-44c8-b5fa-2b513ee70b43)
+
+SUCCESSFUL! 
+
+5. 
 ### Deliverables: 
