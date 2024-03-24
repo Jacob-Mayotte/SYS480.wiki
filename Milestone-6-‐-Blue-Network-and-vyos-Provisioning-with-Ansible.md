@@ -265,5 +265,11 @@ ansible_python_interpreter=/usr/bin/python3
 
 SUCCESSFUL! 
 
-5. 
+5. Now navigate to vSphere and create a new snapshot called: `before-ansible` on `fw-blue`
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/41388a58-680c-4822-9ae3-a885a4267566)
+
+6. From here I moved onto the vyos configurations
+
+
 ### Deliverables: 
