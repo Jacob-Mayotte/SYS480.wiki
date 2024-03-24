@@ -219,9 +219,6 @@ host_key_checking = false
 EOF
 ```
 
-### Milestone 6.4: vyos config's 
-
-
 I was really stumped here until I spoke to Ryan. I was confused because we did not have a vyos machine in place at this point, but after speaking w/ Peers/Ryan it became clear that I was supposed to create a new VM and just uppload the Vyos ISO to it. Then I would create a base image of the new vyos machine. 
 
 #### Vyos machine info: 
@@ -270,6 +267,9 @@ SUCCESSFUL!
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/41388a58-680c-4822-9ae3-a885a4267566)
 
 6. From here I moved onto the vyos configurations
+
+
+### Milestone 6.4: vyos config's 
 
 
 ### Deliverables: 
