@@ -260,6 +260,8 @@ ansible_python_interpreter=/usr/bin/python3
 
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/ef8dffa2-0c51-44c8-b5fa-2b513ee70b43)
 
+`ansible vyos -m ping -i fw-blue1-vars.txt --user vyos --ask-pass`
+
 SUCCESSFUL! 
 
 5. Now navigate to vSphere and create a new snapshot called: `before-ansible` on `fw-blue`
