@@ -40,11 +40,72 @@ For Part 1, make sure to complete:
 - Retrieve the provided script w/ wget: `sudo wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/rhel-sealer.sh`
 - Now switch to root: `sudo su`
 - Execute: `/bin/bash rhel-sealer.sh` this will run the script we just received. 
-
+- Machine reboots, create a new Snapshot now named: `Base`!!!!
+- Put `Rocky.base` in the base vms folder
+- move to milestone 7.2
 
 #### Milestone 7.2 :
 
 Set static route on 480-FW to route traffic to the blue-lan (10.0.5.0.24)
-Create and run an ansible playbook to set up a DHCP server on fw-blue1 to provide DHCP addresses for the Blue LAN (10.0.5.0/24)
+1. Create a new Gateway named: `BLUE1` on pfsense `480-fw`. I did this via the GUI: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/f70fec78-fc41-4e2d-bf22-0feab23b1ae3)
+
+2. Then I created a static route and set it to Blue1 GW: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/e64c54f2-1afc-4784-995f-f3acc0f0b661)
+
+
+3. Create and run an ansible playbook to set up a DHCP server on fw-blue1 to provide DHCP addresses for the Blue LAN (10.0.5.0/24):  `vyos-blue.yml`
+
+```
+- name: vyos network config
+  hosts: vyos
+  tasks:
+  - name: Retrieve VyOS version info
+    vyos_command:
+      commands: show version
+    register: version
+  - debug:
+      var: version.stdout_lines
+    
+  - name: configure vyos dhcp
+    vyos_config:
+      save: yes
+      lines:
+        - set service dhcp-server global-parameters 'local-address {{ lan_ip }};'
+        - set service dhcp-server shared-network-name {{ shared_network }} authoritative
+        - set service dhcp-server shared-network-name {{ shared_network }} subnet {{ lan }} default-router '{{ lan_ip }}'
+        - set service dhcp-server shared-network-name {{ shared_network }} subnet {{ lan }} name-server '{{ dhcp_name_server }}'
+        - set service dhcp-server shared-network-name {{ shared_network }} subnet {{ lan }} domain-name '{{ dhcp_domain }}'
+        - set service dhcp-server shared-network-name {{ shared_network }} subnet {{ lan }} lease '86400'
+        - set service dhcp-server shared-network-name {{ shared_network }} subnet {{ lan }} range {{ shared_network }}-POOL start '10.0.5.75'
+        - set service dhcp-server shared-network-name {{ shared_network }} subnet {{ lan }} range {{ shared_network }}-POOL stop '10.0.5.125'
+
+# COMMAND TO BE RUN: ansible-playbook -i inventories/fw-blue1-vars.yaml --ask-pass vyos-blue.yml
+```
+
+4. Configure the inventory file: `fw-blue1-vars.yaml` basically the .txt file from last milestone but more scalable: 
+
+```
+vyos:
+  hosts:
+    10.0.17.200:
+      hostname: blue1-fw
+      lan_ip: 10.0.5.2
+      lan: 10.0.5.0/24
+      dhcp_name_server: 10.0.5.5
+      shared_network: BLUE1
+      dhcp_domain: blue1.local
+      mac: 00:50:56:bf:38:d2
+    
+  vars:
+    ansible_python_interpreter: /usr/bin/python3
+    ansible_connection: network_cli
+    ansible_network_os: vyos
+    ansible_user: vyos
+```
+
 Use your 480-utils to launch 3 Rocky VM linked clones from your base VM that acquire DHCP address from your fw-blue1
 
+### Demo: 
