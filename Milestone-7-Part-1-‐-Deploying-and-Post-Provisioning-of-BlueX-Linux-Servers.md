@@ -109,3 +109,9 @@ vyos:
 Use your 480-utils to launch 3 Rocky VM linked clones from your base VM that acquire DHCP address from your fw-blue1
 
 ### Demo: 
+
+1. Walk through GitHub
+2. First show pFsense Gateways & Static Route 
+2.5 Show rocky.base VM in GUI
+3. walk through ansible playbook 
+4. Clone rocky 3 times w `./linkedcloner.ps1` then set network to the new fw. 
