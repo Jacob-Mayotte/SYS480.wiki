@@ -82,7 +82,7 @@ Set static route on 480-FW to route traffic to the blue-lan (10.0.5.0.24)
         - set service dhcp-server shared-network-name {{ shared_network }} subnet {{ lan }} range {{ shared_network }}-POOL start '10.0.5.75'
         - set service dhcp-server shared-network-name {{ shared_network }} subnet {{ lan }} range {{ shared_network }}-POOL stop '10.0.5.125'
 
-# COMMAND TO BE RUN: ansible-playbook -i inventories/fw-blue1-vars.yaml --ask-pass vyos-blue.yml
+# COMMAND TO BE RUN: ansible-playbook -i ./ansible/inventories/fw-blue1-vars.yaml --ask-pass ./ansible/vyos-config.yml
 ```
 
 4. Configure the inventory file: `fw-blue1-vars.yaml` basically the .txt file from last milestone but more scalable: 
