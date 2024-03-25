@@ -33,7 +33,13 @@ For Part 1, make sure to complete:
 
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/42e5935c-645f-4150-a7db-679c45ece1c7)
 
-5. 
+5. Configure the new rocky.base VM: 
+
+- login to root and add named admin user to wheel group: `usermod -aG wheel Jacob`
+- Switch to named user and install `sudo yum install wget`
+- Retrieve the provided script w/ wget: `sudo wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/rhel-sealer.sh`
+- Now switch to root: `sudo su`
+- Execute: `/bin/bash rhel-sealer.sh` this will run the script we just received. 
 
 
 #### Milestone 7.2 :
