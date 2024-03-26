@@ -328,7 +328,7 @@ Do this twice for both of the new ubuntu machines
     async: 1
     poll: 0
 
-# COMMAND TO BE RUN: ansible-playbook -i inventories/linux.yaml --ask-pass ./ansible/ubuntu-playbook.yml
+# COMMAND TO BE RUN: ansible-playbook -i inventories/linux.yaml --ask-pass ubuntu-playbook.yml
 ```
 
 - Construct a netplan template file as recommended in the lab, I named min: `00-installer-config.yaml.j2`, making it a jinja template: 
@@ -350,7 +350,7 @@ network:
   version: 2
 ```
 
-- Now go back to the `linux.yaml` file again and update it with the `linked.ubuntu` information: 
+- Now go back to the `linux.yaml` file again and update it with the `linked.ubuntu[x]` information: 
 
 ```
 linux:
@@ -372,12 +372,12 @@ linux:
 // BELOW LINES WERE ADDED FOR THIS STEP!
     ubuntu:
       hosts:
-        10.0.5.79
+        10.0.5.79:
           hostname: ubuntu-1
-          lan_ip: 10.0.5.20
-        10.0.5.80
+          lan_ip: 10.0.5.30
+        10.0.5.80:
           hostname: ubuntu-2
-          lan_ip: 10.0.5.21
+          lan_ip: 10.0.5.31
 
   vars:
     public_key: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQC8OcD8SINWsdVvOz9SqbTHt2ZzqEK+l4HVfYT2i/EnkxaWmJX3e6XG7CbanuC78mN0wqPfQk1aEXnAlPbyok4FxehdDv38XSlgVOAIURuuRp22DVx8j+jYbjR0sXDLRjCAczvbsIedYLVuIuEuPYY/1fZSGEtW/SQMBt7x6SDMo4ZTsajAwCEYwAKkrHr7eYUDi+q+6AfX9ZKn+hcO6Afazn7xLy6/D/0cKsruZySZ/6t7EhXz8gPn118vVYO1H8R/EFxnIrJx50oep/lHsEqyit3Drdfp3BZq0hfxHgNqqglE3lT6K7zTSuufH8ycZsL4YmpXR73xV0es0xUtV2wFLoGoWmPzKlSfwvpOw0jTFtlhd9BxUXhEbRiRFHpsQBpf4vKL0+HLv6mR4yoGlY2GhxHXObynIEfZNg31GsNOAOH09qdF6tCFZGBTRI8Kt37EqNQiyYpGttPwQ3FPJbJj1bdqkp53GiyCPob0eIfxY/7I7qNbtHjdBqcpxUXkzw8LtbsnY9Zio/xK+iUwOuSwnuKSgamZS1KrEPTmOtfQZojhUJQFGlIw4r0lwxhHfA/fFbgV1Gh/5S9mdJRB/GLPqYu+aM2OD6x4uA2by8Hrp7KdpU1qbczYO7PYiNjopIXaN2Gb9bsxO4tlP7PzbKDKBNC3UDEw7n4OWLVblaGObw== jacob@xubuntu-mgmt"
@@ -387,3 +387,8 @@ linux:
     name_server: 10.0.5.5
     domain: blue1.local
 ```
+
+- Okay now that our files are constructed, we have a Netplan Jinja file that is getting called in on the anasible playbook, we updated our linux.yaml file with the Ubuntu machines, we should be able to run the ansible playbook with successful execution! 
+
+`ansible-playbook -i inventories/linux.yaml --ask-pass ubuntu-playbook.yml -K`
+
