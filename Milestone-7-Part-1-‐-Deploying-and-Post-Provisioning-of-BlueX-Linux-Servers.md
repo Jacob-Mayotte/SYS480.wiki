@@ -151,7 +151,7 @@ linux:
 
   vars:
     public_key: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQC8OcD8SINWsdVvOz9SqbTHt2ZzqEK+l4HVfYT2i/EnkxaWmJX3e6XG7CbanuC78mN0wqPfQk1aEXnAlPbyok4FxehdDv38XSlgVOAIURuuRp22DVx8j+jYbjR0sXDLRjCAczvbsIedYLVuIuEuPYY/1fZSGEtW/SQMBt7x6SDMo4ZTsajAwCEYwAKkrHr7eYUDi+q+6AfX9ZKn+hcO6Afazn7xLy6/D/0cKsruZySZ/6t7EhXz8gPn118vVYO1H8R/EFxnIrJx50oep/lHsEqyit3Drdfp3BZq0hfxHgNqqglE3lT6K7zTSuufH8ycZsL4YmpXR73xV0es0xUtV2wFLoGoWmPzKlSfwvpOw0jTFtlhd9BxUXhEbRiRFHpsQBpf4vKL0+HLv6mR4yoGlY2GhxHXObynIEfZNg31GsNOAOH09qdF6tCFZGBTRI8Kt37EqNQiyYpGttPwQ3FPJbJj1bdqkp53GiyCPob0eIfxY/7I7qNbtHjdBqcpxUXkzw8LtbsnY9Zio/xK+iUwOuSwnuKSgamZS1KrEPTmOtfQZojhUJQFGlIw4r0lwxhHfA/fFbgV1Gh/5S9mdJRB/GLPqYu+aM2OD6x4uA2by8Hrp7KdpU1qbczYO7PYiNjopIXaN2Gb9bsxO4tlP7PzbKDKBNC3UDEw7n4OWLVblaGObw== jacob@xubuntu-mgmt"
-    ansible_user: deployer
+    ansible_user: jacob // this is the user ON THE ROCKY LINUX MACHIENS AS OF RIGHT NOW, MAKE SURE YOU PUT THIS AS RIGHT!!!
     prefix: 24
     gateway: 10.0.5.2
     name_server: 10.0.5.5
@@ -229,6 +229,18 @@ linux:
 
 BEFORE EXECUTING THE COMMAND! Run `Get-IP` on each of the rocky VMs to show the change that takes place, the ips will be set statically. 
 
-- Run the command, then try and ssh into any of the vms with: `ssh deployer@10.0.5.x`
+- Run the command, then try and ssh into any of the vms with: `ssh jacob@10.0.5.x`
 
 - SHow `Get-IP` results, IP's should be changed: 
+
+Before Playbook: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/89ab977f-9918-446c-951c-2510d7eb33fd)
+
+After Playbook: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/9a4876b2-407f-481c-93f1-45c2241b3bd8)
+
+IPS are now set !
+
+### 7.3 Post Provisioning Ubuntu-1-2 with Ansible
