@@ -226,3 +226,9 @@ linux:
 
 # COMMAND TO BE RUN: ansible-playbook -i ./ansible/inventories/linux.yaml --ask-pass ./ansible/rocky-playbook.yml
 ```
+
+BEFORE EXECUTING THE COMMAND! Run `Get-IP` on each of the rocky VMs to show the change that takes place, the ips will be set statically. 
+
+- Run the command, then try and ssh into any of the vms with: `ssh deployer@10.0.5.x`
+
+- SHow `Get-IP` results, IP's should be changed: 
