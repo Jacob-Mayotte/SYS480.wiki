@@ -237,10 +237,15 @@ Before Playbook:
 
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/89ab977f-9918-446c-951c-2510d7eb33fd)
 
+Expected output from playbook: 
+
+
 After Playbook: 
 
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/9a4876b2-407f-481c-93f1-45c2241b3bd8)
 
 IPS are now set !
 
-### 7.3 Post Provisioning Ubuntu-1-2 with Ansible
+### 7.4 Post Provisioning Ubuntu-1-2 with Ansible: 
+
+- First thing I had to do was create two new linked clones of the ubuntu VM, so for me I ran `linkedcloner.ps1` against ``
