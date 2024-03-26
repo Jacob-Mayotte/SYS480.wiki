@@ -108,10 +108,121 @@ vyos:
 
 Use your 480-utils to launch 3 Rocky VM linked clones from your base VM that acquire DHCP address from your fw-blue1
 
-### Demo: 
+###### Demo: 
 
 1. Walk through GitHub
 2. First show pFsense Gateways & Static Route 
 2.5 Show rocky.base VM in GUI
 3. walk through ansible playbook 
 4. Clone rocky 3 times w `./linkedcloner.ps1` then set network to the new fw. 
+
+
+### 7.3 Post Provisioning Rocky-1-3 with Ansible
+
+1. To start I shut off all of my `rocky.linked[x]` clones. I then took a 'before-ansible' snapshot on each VM.
+
+ 
+2. Devin was EXTREMELY nice with this week and gave us the files/process needed to do the ansible configs on the Rocky Machines. 
+
+- First I went to my `xubuntu-wan` VM and generated a passphrase less RSA key: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/7a432426-8730-4d6f-8078-79530e63e98a)
+
+- THen I created the `linux.yaml` playbook. Devin provided this: 
+
+```
+linux:
+  hosts:
+  children:
+    rocky:
+      hosts:
+        10.0.5.77: // current IP addresses of machines
+          hostname: rocky-1
+          lan_ip: 10.0.5.10 // IP to be set
+        10.0.5.75:
+          hostname: rocky-2
+          lan_ip: 10.0.5.11
+        10.0.5.76:
+          hostname: rocky-3
+          lan_ip: 10.0.5.12
+      vars:
+        device: "{{ ansible_default_ipv4.interface }}"
+
+
+  vars:
+    public_key: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQC8OcD8SINWsdVvOz9SqbTHt2ZzqEK+l4HVfYT2i/EnkxaWmJX3e6XG7CbanuC78mN0wqPfQk1aEXnAlPbyok4FxehdDv38XSlgVOAIURuuRp22DVx8j+jYbjR0sXDLRjCAczvbsIedYLVuIuEuPYY/1fZSGEtW/SQMBt7x6SDMo4ZTsajAwCEYwAKkrHr7eYUDi+q+6AfX9ZKn+hcO6Afazn7xLy6/D/0cKsruZySZ/6t7EhXz8gPn118vVYO1H8R/EFxnIrJx50oep/lHsEqyit3Drdfp3BZq0hfxHgNqqglE3lT6K7zTSuufH8ycZsL4YmpXR73xV0es0xUtV2wFLoGoWmPzKlSfwvpOw0jTFtlhd9BxUXhEbRiRFHpsQBpf4vKL0+HLv6mR4yoGlY2GhxHXObynIEfZNg31GsNOAOH09qdF6tCFZGBTRI8Kt37EqNQiyYpGttPwQ3FPJbJj1bdqkp53GiyCPob0eIfxY/7I7qNbtHjdBqcpxUXkzw8LtbsnY9Zio/xK+iUwOuSwnuKSgamZS1KrEPTmOtfQZojhUJQFGlIw4r0lwxhHfA/fFbgV1Gh/5S9mdJRB/GLPqYu+aM2OD6x4uA2by8Hrp7KdpU1qbczYO7PYiNjopIXaN2Gb9bsxO4tlP7PzbKDKBNC3UDEw7n4OWLVblaGObw== jacob@xubuntu-mgmt"
+    ansible_user: deployer
+    prefix: 24
+    gateway: 10.0.5.2
+    name_server: 10.0.5.5
+    domain: blue1.local // this is jsut the dhcp pool of blue-fw
+```
+
+- Then create the `rocky-playbook.yml`
+
+```
+#this playbook performs post provisioning configuration of rocky
+- name: rocky config
+  hosts: rocky
+  tasks:
+  - name: create the .ssh directory if it is not there
+    file:
+      path: "/home/{{ ansible_user }}/.ssh"
+      state: directory
+      mode: 0700
+  - name: create authorized_kes file
+    file:
+      path: "/home/{{ ansible_user }}/.ssh/authorized_keys"
+      state: touch
+      mode: 0644
+  - name: copy over key block and append to authorized_keys
+    blockinfile:
+      dest: "/home/{{ ansible_user }}/.ssh/authorized_keys"
+      block: "{{ public_key }}"
+  
+  - name: create sudoers dropin file for 480
+    file:
+      path: /etc/sudoers.d/480
+      state: touch
+      mode: 0400
+    become: yes
+  
+  - name: create a drop in entry in /etc/sudoers.d/480
+    blockinfile:
+      dest: /etc/sudoers.d/480
+      block: "{{ ansible_user }}  ALL=(ALL) NOPASSWD: ALL"
+    become: yes
+  
+  - name: set hostname
+    hostname:
+      name: "{{ hostname }}"
+    become: yes
+
+  - name: add host to hosts file
+    lineinfile:
+      path: /etc/hosts
+      line: "127.0.1.1  {{ hostname }}"
+    become: yes
+
+  - name: run nmcli
+#nmcli connection modify ens192 ipv4.address 10.0.5.10/24 ipv4.gateway 10.0.5.2 ipv4.dns '10.0.5.5 10.0.5.2' ipv4.method manual
+    nmcli:
+      conn_name: "{{ device }}"
+      ip4: "{{ lan_ip }}/24"
+      gw4: "{{ gateway }}"
+      state: present
+      type: ethernet
+      dns4:
+        - "{{ name_server }}"
+        - "{{ gateway }}"
+      method4: manual
+    become: yes
+
+  - name: bounce the box
+    shell: "sleep 5 && shutdown -r"
+    become: yes
+    async: 1
+    poll: 0
+
+# COMMAND TO BE RUN: ansible-playbook -i ./ansible/inventories/linux.yaml --ask-pass ./ansible/rocky-playbook.yml
+```
