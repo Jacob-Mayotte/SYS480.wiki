@@ -249,21 +249,141 @@ IPS are now set !
 
 ### 7.4 Post Provisioning Ubuntu-1-2 with Ansible: 
 
-- First thing I had to do was create two new linked clones of the ubuntu VM, so for me I ran `linkedcloner.ps1` against `ubuntu.22.0.1`: 
+1. Create two new linked clones of the ubuntu VM, so for me I ran `linkedcloner.ps1` against `ubuntu.22.0.1`: 
 
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/67aa5faa-b859-4a66-8e4a-fb3fefab778d)
 
 Do this twice and create two new VMS: `ubuntu.linked[x]` x being 1 or 2
 
-- Now move those VMS to the `BLUENET` VM folder in vSphere, and use the `Set-Network` function to place each new ubuntu vm on the blue1-LAN adapter: 
+2. Now move those VMS to the `BLUENET` VM folder in vSphere, and use the `Set-Network` function to place each new ubuntu vm on the blue1-LAN adapter: 
 
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/6e0c4a20-2b3b-41d4-91ea-bbbd8618ac22)
 
 Do this twice for both of the new ubuntu machines
 
-- Create a new snapshot now of each of the VM's named `Before-ansible`
+3. Create a new snapshot now of each of the VM's named `Before-ansible`
 
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/7fd5cc2c-6114-4a6f-bd6b-0cfba7f47111)
 
-- Now we can start tackling the ansible playbooks! 
+4. Now we can start tackling the ansible playbooks! 
 
+- Copy and paste the `rocky-playbook.yml` file and rename it to: `ubuntu-playbook.yml`
+
+```
+#this playbook performs post provisioning configuration of ubuntu
+- name: ubuntu config
+  hosts: ubuntu
+  tasks:
+  - name: create the .ssh directory if it is not there
+    file:
+      path: "/home/{{ ansible_user }}/.ssh"
+      state: directory
+      mode: 0700
+  - name: create authorized_key file
+    file:
+      path: "/home/{{ ansible_user }}/.ssh/authorized_keys"
+      state: touch
+      mode: 0644
+  - name: copy over key block and append to authorized_keys
+    blockinfile:
+      dest: "/home/{{ ansible_user }}/.ssh/authorized_keys"
+      block: "{{ public_key }}"
+  
+  - name: create sudoers dropin file for 480
+    file:
+      path: /etc/sudoers.d/480
+      state: touch
+      mode: 0400
+    become: yes
+  
+  - name: create a drop in entry in /etc/sudoers.d/480
+    blockinfile:
+      dest: /etc/sudoers.d/480
+      block: "{{ ansible_user }}  ALL=(ALL) NOPASSWD: ALL"
+    become: yes
+  
+  - name: set hostname
+    hostname:
+      name: "{{ hostname }}"
+    become: yes
+
+  - name: add host to hosts file
+    lineinfile:
+      path: /etc/hosts
+      line: "127.0.1.1  {{ hostname }}"
+    become: yes
+
+  - name: Netplan
+    template:
+      src: /home/jacob/SYS480/ansible/files/vyos/00-installer-config.yaml.j2
+      dest: /etc/netplan/01-netcfg.yaml
+      mode: "0644"
+      owner: root
+      group: root
+    become: yes
+
+  - name: Netplan Application
+    shell: "sudo netplan apply"
+    become: yes
+    async: 1
+    poll: 0
+
+# COMMAND TO BE RUN: ansible-playbook -i inventories/linux.yaml --ask-pass ./ansible/ubuntu-playbook.yml
+```
+
+- Construct a netplan template file as recommended in the lab, I named min: `00-installer-config.yaml.j2`, making it a jinja template: 
+
+```
+# This is the network config written by 'subiquity'
+network:
+  ethernets:
+    ens34:
+      addresses:
+        - {{ lan_ip }}/24
+      nameservers:
+        addresses:
+        - {{ name_server }}
+        - {{ gateway }}
+      routes:
+        - to: default
+          via: {{ gateway }}
+  version: 2
+```
+
+- Now go back to the `linux.yaml` file again and update it with the `linked.ubuntu` information: 
+
+```
+linux:
+  hosts:
+  children:
+    rocky:
+      hosts:
+        10.0.5.77:
+          hostname: rocky-1
+          lan_ip: 10.0.5.10
+        10.0.5.75:
+          hostname: rocky-2
+          lan_ip: 10.0.5.11
+        10.0.5.76:
+          hostname: rocky-3
+          lan_ip: 10.0.5.12
+      vars:
+        device: "{{ ansible_default_ipv4.interface }}"
+// BELOW LINES WERE ADDED FOR THIS STEP!
+    ubuntu:
+      hosts:
+        10.0.5.79
+          hostname: ubuntu-1
+          lan_ip: 10.0.5.20
+        10.0.5.80
+          hostname: ubuntu-2
+          lan_ip: 10.0.5.21
+
+  vars:
+    public_key: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQC8OcD8SINWsdVvOz9SqbTHt2ZzqEK+l4HVfYT2i/EnkxaWmJX3e6XG7CbanuC78mN0wqPfQk1aEXnAlPbyok4FxehdDv38XSlgVOAIURuuRp22DVx8j+jYbjR0sXDLRjCAczvbsIedYLVuIuEuPYY/1fZSGEtW/SQMBt7x6SDMo4ZTsajAwCEYwAKkrHr7eYUDi+q+6AfX9ZKn+hcO6Afazn7xLy6/D/0cKsruZySZ/6t7EhXz8gPn118vVYO1H8R/EFxnIrJx50oep/lHsEqyit3Drdfp3BZq0hfxHgNqqglE3lT6K7zTSuufH8ycZsL4YmpXR73xV0es0xUtV2wFLoGoWmPzKlSfwvpOw0jTFtlhd9BxUXhEbRiRFHpsQBpf4vKL0+HLv6mR4yoGlY2GhxHXObynIEfZNg31GsNOAOH09qdF6tCFZGBTRI8Kt37EqNQiyYpGttPwQ3FPJbJj1bdqkp53GiyCPob0eIfxY/7I7qNbtHjdBqcpxUXkzw8LtbsnY9Zio/xK+iUwOuSwnuKSgamZS1KrEPTmOtfQZojhUJQFGlIw4r0lwxhHfA/fFbgV1Gh/5S9mdJRB/GLPqYu+aM2OD6x4uA2by8Hrp7KdpU1qbczYO7PYiNjopIXaN2Gb9bsxO4tlP7PzbKDKBNC3UDEw7n4OWLVblaGObw== jacob@xubuntu-mgmt"
+    ansible_user: jacob
+    prefix: 24
+    gateway: 10.0.5.2
+    name_server: 10.0.5.5
+    domain: blue1.local
+```
