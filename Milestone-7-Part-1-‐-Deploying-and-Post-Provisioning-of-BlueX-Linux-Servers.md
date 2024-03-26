@@ -224,7 +224,7 @@ linux:
     async: 1
     poll: 0
 
-# COMMAND TO BE RUN: ansible-playbook -i ./ansible/inventories/linux.yaml --ask-pass ./ansible/rocky-playbook.yml
+# COMMAND TO BE RUN: ansible-playbook -i inventories/linux.yaml --ask-pass ./rocky-playbook.yml
 ```
 
 BEFORE EXECUTING THE COMMAND! Run `Get-IP` on each of the rocky VMs to show the change that takes place, the ips will be set statically. 
