@@ -239,6 +239,7 @@ Before Playbook:
 
 Expected output from playbook: 
 
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/e4fcbdd9-a1b7-400d-b163-16e54d343fe3)
 
 After Playbook: 
 
