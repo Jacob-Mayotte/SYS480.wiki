@@ -1,0 +1,21 @@
+### 💡In the demonstrations shown below, the instructor is using Splunk Enterprise as the Server and Splunk Forwarder + TA for LInux and Unix as the agent.
+
+#### Install Guide: 
+
+1. Install CentOS ISO from following link: http://mirrors.greenmountainaccess.net/centos/7.9.2009/isos/x86_64/ 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/9d3b4e84-d174-40bb-8d5e-b9e9d3bfc019)
+
+2. Create a new VM via ESXi: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/a98d3ffe-87a3-4e69-a241-aa3f163cffef)
+
+- Make sure this is thin provisioned! 
+- Set the CD /DVD to the centos ISO! 
+- hostname: `centos.base`
+- Named user: `jacob`
+- used nmtui to edit network adapter, everything was kept as default except for the DNS server, I used CLoudflare's: `1.1.1.1`
+- updated VM: `sudo yum update`
+- This is just going to be a centos base VM, create a linked centos clone from here. 
+
+3. 
