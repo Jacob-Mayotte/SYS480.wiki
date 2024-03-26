@@ -249,4 +249,8 @@ IPS are now set !
 
 ### 7.4 Post Provisioning Ubuntu-1-2 with Ansible: 
 
-- First thing I had to do was create two new linked clones of the ubuntu VM, so for me I ran `linkedcloner.ps1` against ``
+- First thing I had to do was create two new linked clones of the ubuntu VM, so for me I ran `linkedcloner.ps1` against `ubuntu.22.0.1`: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/67aa5faa-b859-4a66-8e4a-fb3fefab778d)
+
+Do this twice and create two new VMS: `ubuntu.linked[x]` x being 1 or 2
