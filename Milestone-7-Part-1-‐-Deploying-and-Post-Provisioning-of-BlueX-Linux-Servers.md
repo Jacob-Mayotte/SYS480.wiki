@@ -254,3 +254,16 @@ IPS are now set !
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/67aa5faa-b859-4a66-8e4a-fb3fefab778d)
 
 Do this twice and create two new VMS: `ubuntu.linked[x]` x being 1 or 2
+
+- Now move those VMS to the `BLUENET` VM folder in vSphere, and use the `Set-Network` function to place each new ubuntu vm on the blue1-LAN adapter: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/6e0c4a20-2b3b-41d4-91ea-bbbd8618ac22)
+
+Do this twice for both of the new ubuntu machines
+
+- Create a new snapshot now of each of the VM's named `Before-ansible`
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/7fd5cc2c-6114-4a6f-bd6b-0cfba7f47111)
+
+- Now we can start tackling the ansible playbooks! 
+
