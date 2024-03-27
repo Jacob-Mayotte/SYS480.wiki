@@ -17,6 +17,10 @@
 - used nmtui to edit network adapter, everything was kept as default except for the DNS server, I used CLoudflare's: `1.1.1.1`
 - updated VM: `sudo yum update`
 - This is just going to be a centos base VM, create a linked centos clone from here. 
+- Make sure this is on the blue network adapter. 
  
-3. Create the new centos.wazuh linked clone from the centos.base VM. 
+3. Create the new centos.wazuh linked clone from the centos.base VM: This new `centos.server` will be the Wazuh Manager! 
 
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/60a1e821-c317-419b-8d4e-fb939cbd43c7)
+
+4. 
