@@ -24,3 +24,25 @@
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/60a1e821-c317-419b-8d4e-fb939cbd43c7)
 
 4. 
+
+
+
+
+Output of `history 100` on `centos.server`: // Just taking note for troubleshooting. 
+```
+[jacob@centos ~]$ history 100
+    1  ip a
+    2  nmtui
+    3  hostname
+    4  cd /etc/wazuh-indexer/
+    5  sudo cd /etc/wazuh-indexer/
+    6  sudo systemctl enable wazuh-indexer-performance-analyzer.service
+    7  sudo systemctl start wazuh-indexer-performance-analyzer.service
+    8  sudo systemctl status wazuh-indexer-performance-analyzer.service
+    9  systemctl status wazuh-d
+   10  firewallcmd --list-all
+   11  sudo firewallcmd --list-all
+   12  sudo firewall-cmd --list-all
+   13  sudo systemctl status wazuh-indexer-performance-analyzer.service
+   14  reboot
+```
