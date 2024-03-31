@@ -1,6 +1,6 @@
-### 💡In the demonstrations shown below, the instructor is using Splunk Enterprise as the Server and Splunk Forwarder + TA for LInux and Unix as the agent.
+### 💡In the demonstrations shown below, the instructor is using Splunk Enterprise as the Server and Splunk Forwarder + TA for LInux and Unix as the agent. I decided to use Wazuh. I collaborated with [Dave Thomsen](https://github.com/dthomsen116), [Miles C](https://github.com/squatchulator), [Miles C](https://github.com/soup-hacker), and [Max Berry](https://github.com/Berrym-tech). 
 
-#### Install Guide: 
+#### CentOS Install: 
 
 1. Install CentOS ISO from following link: http://mirrors.greenmountainaccess.net/centos/7.9.2009/isos/x86_64/ 
 
@@ -17,14 +17,15 @@
 - used nmtui to edit network adapter, everything was kept as default except for the DNS server, I used CLoudflare's: `1.1.1.1`
 - updated VM: `sudo yum update`
 - This is just going to be a centos base VM, create a linked centos clone from here. 
-- Make sure this is on the blue network adapter. 
+- Ensure this is on the blue network adapter. 
  
 3. Create the new centos.wazuh linked clone from the centos.base VM: This new `centos.server` will be the Wazuh Manager! 
 
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/60a1e821-c317-419b-8d4e-fb939cbd43c7)
 
-4. 
+#### Ansible Time for CentOS server 
 
+1. Using the `xubnutu-mgmt` VM create 
 
 
 
