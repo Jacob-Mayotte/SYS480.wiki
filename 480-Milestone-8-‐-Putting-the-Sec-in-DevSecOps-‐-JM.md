@@ -1,4 +1,4 @@
-### 💡In the demonstrations shown below, the instructor is using Splunk Enterprise as the Server and Splunk Forwarder + TA for LInux and Unix as the agent. I decided to use Wazuh. I collaborated with [Dave Thomsen](https://github.com/dthomsen116), [Miles C](https://github.com/squatchulator), [Miles C](https://github.com/soup-hacker), and [Max Berry](https://github.com/Berrym-tech). 
+### 💡In the demonstrations shown below, the instructor is using Splunk Enterprise as the Server and Splunk Forwarder + TA for LInux and Unix as the agent. I decided to use Wazuh. I collaborated with [Dave Thomsen](https://github.com/dthomsen116), [Miles C](https://github.com/squatchulator), [Miles C](https://github.com/soup-hacker), [Benji](https://github.com/LilPest0) and [Max Berry](https://github.com/Berrym-tech). 
 
 #### CentOS Install: 
 
@@ -215,10 +215,20 @@ linux:
 - Reload the wazuh dashboard and you should see the total number of agents change after running the playbook. 
 
 
+#### Sources: 
+- I collaborated with [Dave Thomsen](https://github.com/dthomsen116), [Miles C](https://github.com/squatchulator), [Miles C](https://github.com/soup-hacker), [Benji](https://github.com/LilPest0) and [Max Berry](https://github.com/Berrym-tech). 
+- https://github.com/wazuh/wazuh/issues/16850
+- https://documentation.wazuh.com/current/installation-guide/index.html
+- https://computingforgeeks.com/deploy-wazuh-on-linux-using-ansible/#google_vignette 
+- https://docs.rockylinux.org/guides/8_6_installation/ // Rocky Linux docs
+- https://github.com/wazuh/wazuh-ansible
+- https://stackoverflow.com/questions/54640658/how-to-fix-could-not-match-supplied-host-pattern-ignoring-bigip-errors-work // ansible playbook issue
+- 
 
 
-######## Random 
-Output of `history 100` on `centos.server`: // Just taking note for troubleshooting. 
+##### Random but potentially helpful
+
+- Output of `history 100` on `centos.server`: // Just taking note for troubleshooting. 
 ```
 [jacob@centos ~]$ history 100
     1  ip a
@@ -236,3 +246,8 @@ Output of `history 100` on `centos.server`: // Just taking note for troubleshoot
    13  sudo systemctl status wazuh-indexer-performance-analyzer.service
    14  reboot
 ```
+
+To test ping via ansible: 
+
+- `ansible rocky -m ping -i inventories/linux.yaml --user jacob --ask-pass`
+- `ansible centos -m ping -i inventories/linux.yaml --user jacob --ask-pass`
