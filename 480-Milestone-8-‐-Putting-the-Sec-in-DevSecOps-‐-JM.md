@@ -179,7 +179,7 @@ linux:
     domain: blue1.local
 ```
 
-3. Add the following to `wazuh-agent-playbook.yml` // templated from Max Berry's script with small adjustments - Max and I did this Milestone is a very similar format hence the similarities! (we also worked on the last two milestones together): 
+3. Add the following to `wazuh-agent-playbook.yml` // templated from Max Berry's script with small adjustments - Max and I did this Milestone in a very similar format hence the similarities! (we also worked on the last two milestones together): 
 
 ```
 - name: agent configuration
