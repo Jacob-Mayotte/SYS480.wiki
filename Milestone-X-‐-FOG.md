@@ -17,13 +17,23 @@ Once downloaded upload the file to our datastore via ESXi
 
 3. Install OpenSSH Server, disable IPv6
 
+[Source](https://www.linuxcapable.com/how-to-install-ssh-on-rocky-linux/)
+
+Commands run on rocky8 VM: 
+
+```
+sudo dnf upgrade --refresh
+rpm -qa | grep openssh-server
+sudo dnf install openssh-server
+sudo systemctl enable sshd
+sudo systemctl start sshd
+sudo systemctl status sshd
+```
 
 
-4. Use prep script from M4 *(prep script is an Ubuntu sealer, with Rocky there may be some things that are different, like the package manager for example, I’ll leave this to you to adjust!)
+4. Power down, detach ISO, snapshot for FOG Base
 
-5. Power down, detach ISO, snapshot for FOG Base
-
-6. Using your PowerCLI scripts and TechJournal you built for Milestones 4.2 & 4.3, create a new linked clone from your Rocky Base and name it “FOG”
+5. Using your PowerCLI scripts and TechJournal you built for Milestones 4.2 & 4.3, create a new linked clone from your Rocky Base and name it “FOG”
 
 
 ### Fog Installation Tasks
