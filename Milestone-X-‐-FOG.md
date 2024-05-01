@@ -15,6 +15,10 @@ Once downloaded upload the file to our datastore via ESXi
 
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/62f65027-10e9-4183-9a84-4bebb1407444)
 
+When you finally boot up activate the connection in `nmtui`: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/254b27b7-bf11-438f-ae0b-a855c96c9bab)
+
 3. Install OpenSSH Server, disable IPv6
 
 [Source](https://www.linuxcapable.com/how-to-install-ssh-on-rocky-linux/)
@@ -30,27 +34,74 @@ sudo systemctl start sshd
 sudo systemctl status sshd
 ```
 
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/2c13c033-8ea3-44f3-bebf-c3bcb64cb19e)
 
 4. Power down, detach ISO, snapshot for FOG Base
 
+- Use edit settings to detach the ISO 
+- SNapshot named Base: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/47786907-9a0f-43d6-9663-a4ba87a35573)
+
 5. Using your PowerCLI scripts and TechJournal you built for Milestones 4.2 & 4.3, create a new linked clone from your Rocky Base and name it “FOG”
 
+Use your ./480driver script or the /.linkedcloner.ps1 script to complete this step, name it `FOG`
 
 ### Fog Installation Tasks
 
 1. create a fog sudo user:
 
+```
+sudo useradd fog
+sudo passed fog 
+sudo usermod -aG wheel fog
+su - fog
+```
 2. name the host (fog):
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/32368820-e850-46ef-892d-6c53837e3cc7)
 
 3. static IP of 10.0.17.5 (can use another if this is taken in your environment):
 
+- Use `nmtui` to set the network address on FOG: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/102df9d4-5b9b-415c-a513-7bd1b2b279bd)
+
 4. Add A and PTR records for your fog server:
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/7ceffb5e-1a3d-4319-88de-8484b1d9bed3)
 
 5. Configure the second disk (see demo):
 
+Cmds from Devin: 
+```
+fdisk /dev/sdb
+fdisk -l
+mkfs.ext4 /dev/sdb1
+```
+- add this line the /etc/fstab file: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/d2607bc2-39d9-4c2c-aab5-2ff0c78b1e6d)
+
+- `mount -a`
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/6acf4b72-e4f2-495c-80c2-b108019e455c)
+
+-- 
+
+- Install git: `sudo yum install git`
+
+- Pull FOG github: sudo git clone https://github.com/FOGproject/fogproject.git
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/c1f417e3-55a6-4f2a-8004-0f8d5c4aeb4c)
+
+
 6. Adjust SELinux - permissive or off, and allow FOG needed services through firewall:
 
+
+
 7. Install FOG (this may take some time, fog installer is slow, be patient!):
+
 
 
 #### Image Capture Tasks: 
