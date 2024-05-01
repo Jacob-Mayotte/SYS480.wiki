@@ -95,14 +95,11 @@ mkfs.ext4 /dev/sdb1
 
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/c1f417e3-55a6-4f2a-8004-0f8d5c4aeb4c)
 
-
+```
 6. Adjust SELinux - permissive or off, and allow FOG needed services through firewall:
-
-
-
 7. Install FOG (this may take some time, fog installer is slow, be patient!):
-
-
+```
+- Two steps above are completed by watching/running the fog installer, watch devy dogs video!
 
 #### Image Capture Tasks: 
 ```
@@ -112,7 +109,24 @@ mkfs.ext4 /dev/sdb1
 ```
 
 1. Configure options 66 & 67 for DHCP on your DC1 (not your Blue DC, remember this was originally done before any of the Blue network was created)
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/af1bf868-2dc4-4d2c-ad07-344df0538f3e)
+- on dc1 not blue-dc
+
 2. From your xubuntu base image, Create a linked image of xubuntu-base called xubuntu-capture-target
+
+Use xubuntu mgmt and the linked cloner script 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/1577b2db-582f-4301-abb0-aca641e802e8)
+
+Firmware settings: 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/fd943c98-373b-4891-bfaf-44a487afa5be)
+
 3. Deploy your image to xubuntu-deploy
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/a805bf76-1d4a-4643-a7f6-2248daf1c870)
+
+
 
 #### Deliverables 1-3
