@@ -133,4 +133,11 @@ Firmware settings:
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/843b3f32-e8b1-4a8c-ad71-cb61df469b9d)
 
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/dba71d08-d6af-4044-adfc-dd040aae8529)
+
+Once we create the task renboot the capture target and it should start capturing the image of the VM. 
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/3cf0733f-5fe7-459d-b8a1-062e24997285)
+
+- Vm was captured! 
+
 #### Deliverables 1-3
