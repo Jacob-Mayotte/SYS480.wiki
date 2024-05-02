@@ -128,5 +128,9 @@ Firmware settings:
 ![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/a805bf76-1d4a-4643-a7f6-2248daf1c870)
 
 
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/5d36e606-96b8-404e-bf0e-1ddbdf6b4a32)
 
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/843b3f32-e8b1-4a8c-ad71-cb61df469b9d)
+
+![image](https://github.com/Jacob-Mayotte/SYS480/assets/71035380/dba71d08-d6af-4044-adfc-dd040aae8529)
 #### Deliverables 1-3
